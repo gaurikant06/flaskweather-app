@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusWeather - Campus Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='weather_css.css') }}">
+</head>
+
+<body>
+    <!-- Header -->
+    <!-- <header>
+        <span class="weather-icon">❄️</span>
+        <span class="header-brand">CampusWeather</span>
+            <nav>
+      <a href="#home">Home</a>
+      <a href="#daily">Daily Forecast</a>
+      <a href="#weekly">Weekly Forecast</a>
+      <a href="#maps">Weather Maps</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    </header> -->
+      <header>
+    <div class="logo">
+      <div class="logo-icon">⛅</div>
+      <span>CollegeWeather</span>
+    </div>
+    <nav>
+      <a href="/weather_display">Home</a>
+      <a href="/forecast_page">Daily Forecast</a>
+      <a href="#maps">Weather Maps</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Search Input -->
+
+        <div class="search-container">
+            <form method="post">
+
+                <input type="text" class="search-input" name="city" placeholder="Enter your location">
+            </form>
+        </div>
+        <!-- Current Weather Card -->
+        <div class="weather-card">
+            <div class="weather-info">
+                <h2>Current Weather</h2>
+                <div class="weather-details">
+                    {% if weather %}
+                    <p>Sunny: {{ weather.temp }} °C</p>
+                    <p>Humidity: {{ weather.humidity }} %</p>
+                    
+                    <p>Wind Speed: {{ weather.wind_speed}} m/s</p>
+                    {% endif %}
+                    
+                </div>
+
+            </div>
+            <div class="sun-icon">☀️</div>
+        </div>
+
+
+        <!-- Navigation Menu -->
+        <!-- <nav>
+            <a class="nav-item" href="#forecast">
+                <div class="nav-icon">📅</div>
+                <span class="nav-text">Forecast</span>
+            </a>
+            <a class="nav-item" href="#weather-map">
+                <div class="nav-icon">📊</div>
+                <span class="nav-text">Weather Map</span>
+            </a>
+            <a class="nav-item" href="#alerts">
+                <div class="nav-icon">🔔</div>
+                <span class="nav-text">Alerts</span>
+            </a>
+            <a class="nav-item" href="#about">
+                <div class="nav-icon">ℹ️</div>
+                <span class="nav-text">About</span>
+            </a>
+        </nav>
+         -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 CollegeWeather. All rights reserved.
+    </footer>
+</body>
+
+</html>

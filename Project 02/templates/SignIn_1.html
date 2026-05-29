@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='1St.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1 class="title">Sign In</h1>
+            <p class="subtitle">Enter your information to create an account</p>
+            
+            <form action="/signin" method="post"  id="signinForm" class="form">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="First Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="surname">Surname</label>
+                    <input type="text" id="surname" name="surname" placeholder="surname" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" placeholder="age" min="1" max="120" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="abc@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required onkeyup="checkPassword()">
+                </div>
+                <div id="msg" class="msg"></div>
+                
+                    <button type="submit" id="submitBtn" class="submit-btn" disabled>Sign In</button>                
+                
+                <p class="footer-text">
+                    Already have an account? <a href="{{ url_for('login_page') }}" class="link">Log in</a>
+
+                </p>
+            </form>
+        </div>
+    </div>
+    
+
+
+
+
+
+    <script>
+        function checkPassword() {
+    let pwd = document.getElementById("password").value;
+    let msg = document.getElementById("msg");
+    let btn = document.getElementById("submitBtn");
+
+
+    if (pwd.length === 0) {
+        msg.innerHTML = "";
+        btn.disabled = true;
+        return;
+    }
+
+    let pattern = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!#*?&%]).{8,}$/;
+
+    if (pattern.test(pwd)) {
+        msg.innerHTML = "✅ Strong Password";
+        msg.className = "msg strong";
+        btn.disabled = false; 
+    } else {
+        msg.innerHTML = "(Min 8 chars, upper, lower, number, special";
+        msg.className = "msg weak";
+        btn.disabled = true;
+    }
+}
+    </script>
+  
+</body>
+</html>

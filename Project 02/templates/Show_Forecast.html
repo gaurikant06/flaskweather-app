@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CollegeWeather - Hourly Forecast</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background-color: #110101;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #999999;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      background-color: rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      color: white;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: opacity 0.3s ease;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: white;
+      border-radius: 4px;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-container input {
+      border: none;
+      outline: none;
+      padding: 0.5rem;
+      font-size: 0.9rem;
+      width: 200px;
+      background: transparent;
+      color: #333;
+    }
+
+    .search-container input::placeholder {
+      color: #999;
+    }
+
+    .search-container button {
+      background-color: #666;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+
+    .search-container button:hover {
+      background-color: #555;
+    }
+
+    main {
+      padding: 1.5rem;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .weather-card {
+      background-color: #a8a8a8;
+      border: 4px solid #000000;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+    }
+
+    .card-time {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .card-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-temps {
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .card-temps p {
+      margin: 0.3rem 0;
+    }
+
+    .temp-value {
+      color: #ffd700;
+      font-weight: 500;
+    }
+
+    @media (max-width: 1200px) {
+      .weather-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .weather-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 1rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-icon">⛅</div>
+      <span>CollegeWeather</span>
+    </div>
+    <nav>
+      <a href="/weather_display">Home</a>
+      <a href="/forecast_page">Daily Forecast</a>
+      <a href="#maps">Weather Maps</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <form action="/forecast_page" method="post">
+    <div class="search-container">
+      <input type="text" name="city" placeholder="Search location...">
+      <button onclick="alert('Searching for location')">Search</button>
+    </div>
+    </form>
+  </header>
+
+  <main>
+  {% if hourly and hourly|length >= 8 %}
+  <div class="weather-grid">
+
+    <!-- 🕛 12 AM -->
+    <div class="weather-card">
+      <div class="card-time">{{ hourly[0].show_time }}</div>
+      <div class="card-icon">
+        <img src="https://openweathermap.org/img/wn/{{ hourly[0].icon }}@2x.png">
+      </div>
+      <div class="card-temps">
+        <p>Low: <span class="temp-value">{{ hourly[0].low }}°C</span></p>
+        <p>High: <span class="temp-value">{{ hourly[0].high }}°C</span></p>
+        <p>Precip: <span class="temp-value">{{ hourly[0].precip }}%</span></p>
+      </div>
+    </div>
+
+    <!-- 🕒 3 AM -->
+    <div class="weather-card">
+      <div class="card-time">{{ hourly[1].show_time }}</div>
+      <div class="card-icon">
+        <img src="https://openweathermap.org/img/wn/{{ hourly[1].icon }}@2x.png">
+      </div>
+      <div class="card-temps">
+        <p>Low: <span class="temp-value">{{ hourly[1].low }}°C</span></p>
+        <p>High: <span class="temp-value">{{ hourly[1].high }}°C</span></p>
+        <p>Precip: <span class="temp-value">{{ hourly[1].precip }}%</span></p>
+      </div>
+    </div>
+
+    <!-- 🕕 6 AM -->
+    <div class="weather-card">
+      <div class="card-time">{{ hourly[2].show_time }}</div>
+      <div class="card-icon">
+        <img src="https://openweathermap.org/img/wn/{{ hourly[2].icon }}@2x.png">
+      </div>
+      <div class="card-temps">
+        <p>Low: <span class="temp-value">{{ hourly[2].low }}°C</span></p>
+        <p>High: <span class="temp-value">{{ hourly[2].high }}°C</span></p>
+        <p>Precip: <span class="temp-value">{{ hourly[2].precip }}%</span></p>
+      </div>
+    </div>
+
+    <!-- 🕘 9 AM -->
+    <div class="weather-card">
+      <div class="card-time">{{ hourly[3].show_time }}</div>
+      <div class="card-icon">
+        <img src="https://openweathermap.org/img/wn/{{ hourly[3].icon }}@2x.png">
+      </div>
+      <div class="card-temps">
+        <p>Low: <span class="temp-value">{{ hourly[3].low }}°C</span></p>
+        <p>High: <span class="temp-value">{{ hourly[3].high }}°C</span></p>
+        <p>Precip: <span class="temp-value">{{ hourly[3].precip }}%</span></p>
+      </div>
+    </div>
+
+    <!-- 🕛 12 PM -->
+    <div class="weather-card">
+      <div class="card-time">{{ hourly[4].show_time }}</div>
+      <div class="card-icon">
+        <img src="https://openweathermap.org/img/wn/{{ hourly[4].icon }}@2x.png">
+      </div>
+      <div class="card-temps">
+        <p>Low: <span class="temp-value">{{ hourly[4].low }}°C</span></p>
+        <p>High: <span class="temp-value">{{ hourly[4].high }}°C</span></p>
+        <p>Precip: <span class="temp-value">{{ hourly[4].precip }}%</span></p>
+      </div>
+    </div>
+
+    <!-- 🕒 3 PM -->
+    <div class="weather-card">
+      <div class="card-time">{{ hourly[5].show_time }}</div>
+      <div class="card-icon">
+        <img src="https://openweathermap.org/img/wn/{{ hourly[5].icon }}@2x.png">
+      </div>
+      <div class="card-temps">
+        <p>Low: <span class="temp-value">{{ hourly[5].low }}°C</span></p>
+        <p>High: <span class="temp-value">{{ hourly[5].high }}°C</span></p>
+        <p>Precip: <span class="temp-value">{{ hourly[5].precip }}%</span></p>
+      </div>
+    </div>
+
+    <!-- 🕕 6 PM -->
+    <div class="weather-card">
+      <div class="card-time">{{ hourly[6].show_time }}</div>
+      <div class="card-icon">
+        <img src="https://openweathermap.org/img/wn/{{ hourly[6].icon }}@2x.png">
+      </div>
+      <div class="card-temps">
+        <p>Low: <span class="temp-value">{{ hourly[6].low }}°C</span></p>
+        <p>High: <span class="temp-value">{{ hourly[6].high }}°C</span></p>
+        <p>Precip: <span class="temp-value">{{ hourly[6].precip }}%</span></p>
+      </div>
+    </div>
+
+    <!-- 🕘 9 PM -->
+    <div class="weather-card">
+      <div class="card-time">{{ hourly[7].show_time }}</div>
+      <div class="card-icon">
+        <img src="https://openweathermap.org/img/wn/{{ hourly[7].icon }}@2x.png">
+      </div>
+      <div class="card-temps">
+        <p>Low: <span class="temp-value">{{ hourly[7].low }}°C</span></p>
+        <p>High: <span class="temp-value">{{ hourly[7].high }}°C</span></p>
+        <p>Precip: <span class="temp-value">{{ hourly[7].precip }}%</span></p>
+      </div>
+    </div>
+
+  </div>
+  {% endif %}
+</main>
+ 
+</body>
+</html>
